@@ -1,5 +1,11 @@
 # AquaPulse
 
+<p align="center">
+  <a href="https://www.projectaqua.eu/">
+    <img src="https://raw.githubusercontent.com/giovannellilab/AquaBrand/main/logos/pulse.svg" alt="PULSE — ERC AQUA Project — Earthquake Fast Response Team" width="420">
+  </a>
+</p>
+
 ### The Earth moves. We pay attention.
 
 [![Project](https://img.shields.io/badge/PROJECT-ERC_AQUA-237E96?style=flat-square&labelColor=05263B)](https://www.projectaqua.eu/)
@@ -13,6 +19,10 @@
 [![forthebadge](https://forthebadge.com/images/badges/powered-by-coffee.svg)](https://forthebadge.com)
 [![forthebadge](https://forthebadge.com/images/badges/built-with-science.svg)](https://forthebadge.com)
 [![forthebadge](https://forthebadge.com/images/badges/60-percent-of-the-time-works-every-time.svg)](https://forthebadge.com)
+
+[![Fault tolerant, geologically speaking](https://raw.githubusercontent.com/giovannellilab/AquaBrand/main/badges/AquaPulse/fault-tolerant.svg)](https://www.projectaqua.eu/)
+[![Listening to trouble since 2026](https://raw.githubusercontent.com/giovannellilab/AquaBrand/main/badges/AquaPulse/listening-to-trouble.svg)](https://www.projectaqua.eu/)
+[![Always listening, rarely sleeping](https://raw.githubusercontent.com/giovannellilab/AquaBrand/main/badges/AquaPulse/always-listening.svg)](https://www.projectaqua.eu/)
 
 **AquaPulse** is a seismic event monitoring and rapid-response software framework developed within the European Research Council (ERC) project [AQUA](https://www.projectaqua.eu/).
 
@@ -28,38 +38,75 @@ Investigating these relationships requires capturing transient geochemical and b
 
 AquaPulse is being developed to support event-driven science, reducing the time between earthquake detection, scientific assessment, and field deployment.
 
-## What AquaPulse is designed to do
+## Current capabilities — v0.3
 
-- Continuously retrieve earthquake data from seismic monitoring services, initially focusing on INGV.
-- Identify new seismic events and track revisions to previously reported events.
-- Filter events using configurable magnitude, depth, and geographical criteria.
-- Retrieve available earthquake source parameters and focal mechanisms.
-- Generate notifications for events of potential scientific interest.
-- Support the identification and prioritization of field investigation sites.
-- Trigger downstream modelling, monitoring, and field deployment workflows.
-- Maintain a persistent record of seismic events and associated actions.
+- Continuous INGV earthquake acquisition, deduplication and revision tracking in SQLite.
+- Forward-looking monitoring with persistent checkpoints and recovery after downtime.
+- Italian land/waters classification and configurable scientific candidate filters.
+- Outgoing Telegram alerts for new candidates, material revisions, withdrawals and monitoring health.
+- Regional topographic maps and exact-coordinate navigation links.
+- Independent Healthchecks.io monitoring of successful acquisition.
 
-## Architecture
+A PulseEvent is a candidate for scientific assessment, not an automatic deployment decision.
 
-AquaPulse is designed around a modular architecture:
+## Architecture and roadmap
 
-| Module | Function |
-|---|---|
-| Listener | Continuous retrieval of seismic event data |
-| Event Registry | Event storage, deduplication, and revision tracking |
-| Filter | Configurable scientific event selection |
-| Source Analysis | Retrieval and processing of earthquake source parameters |
-| Notifier | Automated alerts and notifications |
-| Site Selection | Identification of relevant sampling and monitoring locations |
-| Response | Integration with downstream field deployment workflows |
+| Module | Function | Status |
+|---|---|---|
+| 1. Listening and filtering | Acquisition, registry, candidate classification and alerts | Implemented |
+| 2. Source characterization | Focal mechanisms, rupture geometry and fault context | Planned |
+| 3. Spring selection | Prioritized sampling and reference sites | Planned |
+| 4. Seismic array design | Field geophone deployment coordinates | Planned |
+| 5. Campaign monitoring | Aftershocks, weather and campaign records | Planned |
 
-The initial implementation focuses on the listening, event filtering, event registry, and notification components, with additional capabilities introduced progressively.
-
-AquaPulse is intended to run continuously on lightweight, low-power hardware, including Raspberry Pi devices, as well as conventional servers.
+AquaPulse is intended for continuous operation on Linux servers and low-power Raspberry Pi hardware. See [future design notes](future_design_notes.md) for the roadmap.
 
 ## Getting started
 
-AquaPulse is currently under active development. Installation instructions, configuration examples, and documentation will be added as the first operational version becomes available.
+Python 3.11+ is required. Runtime dependencies: Requests, PyYAML, Shapely, PyProj and Pillow, plus Python's SQLite support.
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python aquapulse.py --once
+python aquapulse.py
+```
+
+Stop continuous monitoring with Ctrl-C. The default configuration polls every five minutes and retains all monitored earthquakes, regardless of candidate eligibility. Edit `config.yaml` to change settings; restart to apply changes.
+
+| Setting | Default |
+|---|---|
+| Polling interval | 300 s |
+| Acquisition overlap | 10 min |
+| Candidate minimum magnitude | 4.0 |
+| Maximum offshore distance from land | 10 km |
+| Telegram / heartbeat | Disabled |
+
+Scientific thresholds are provisional. Credentials must remain outside the repository. See the operations guide before enabling integrations or installing the systemd service.
+
+## Documentation and validation
+
+- [Operations and technical reference](docs/operations.md): acquisition, database, configuration, classification, Telegram, Healthchecks, synthetic notification test and systemd.
+- [Geographical resources](data/README.md): data provenance, licences and preparation.
+- [Changelog](CHANGELOG.md): implementation, validation and limitations.
+- [Future design notes](future_design_notes.md): planned scientific modules.
+
+Run offline tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+v0.3: 161 offline tests passed, one opt-in live API test skipped (implementation report). The initial live synthetic Telegram photo notification succeeded. Full live listener notification, restart/reboot and Raspberry Pi validation remain pending.
+
+## Data and map attribution
+
+Earthquake data: [INGV FDSN event service](https://webservices.ingv.it/fdsnws/event/1/query). Italian geographical resources: Istat 2026 and VLIZ Marine Regions v4 (2023), CC BY 4.0; see [data documentation](data/README.md).
+
+Regional maps: [OpenMaps.fr](https://openmaps.fr/) / [OpenTopoMap-R](https://github.com/sletuffe/OpenTopoMap), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), SRTM, CC BY-SA 3.0. See the [tile usage policy](https://openmaps.fr/tile-usage-policy.html) and [support the map provider](https://openmaps.fr/donate).
 
 ## About AQUA
 

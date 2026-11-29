@@ -1,0 +1,41 @@
+api_url: https://webservices.ingv.it/fdsnws/event/1/query
+# Relative to this configuration file. Parent directory must already exist.
+database: aquapulse.sqlite3
+poll_interval_seconds: 300
+overlap_minutes: 10
+failure_warning_threshold: 3
+timeout_seconds: 60
+page_size: 1000
+max_pages: 1000
+log_level: INFO
+
+# Provisional candidate thresholds, not established activation criteria.
+filters:
+  min_magnitude: 4.0
+  max_magnitude: null
+  min_depth_km: null
+  max_depth_km: null
+  include_onshore: true
+  include_offshore: true
+  max_offshore_distance_km: 5.0
+  magnitude_types: null
+  event_types:
+    - earthquake
+
+geography:
+  land_polygon: data/italy_land.geojson
+  waters_polygon: data/italy_waters.geojson
+
+notifications:
+  telegram:
+    enabled: false
+  include_map: true
+  map_width_km: 100.0
+  revision_thresholds:
+    magnitude: 0.3
+    epicentre_km: 5.0
+    depth_km: 5.0
+  retry_interval_seconds: 300
+
+heartbeat:
+  enabled: false

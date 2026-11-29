@@ -1,0 +1,23 @@
+[Unit]
+Description=AquaPulse earthquake acquisition listener
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# Replace all three machine-specific paths and the unprivileged username below.
+User=YOUR_USER
+# Replace YOUR_USER with the service account; file must be readable by that account only.
+EnvironmentFile=/home/YOUR_USER/.config/aquapulse/secrets.env
+WorkingDirectory=/ABSOLUTE/PATH/TO/AquaPulse
+ExecStart=/ABSOLUTE/PATH/TO/AquaPulse/.venv/bin/python /ABSOLUTE/PATH/TO/AquaPulse/aquapulse.py --config /ABSOLUTE/PATH/TO/AquaPulse/config.yaml
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

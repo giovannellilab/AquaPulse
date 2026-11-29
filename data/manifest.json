@@ -1,0 +1,239 @@
+{
+  "versions": {
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "pyshp": "2.4.2",
+    "GEOS": "3.14.1",
+    "PROJ": "9.8.1"
+  },
+  "sources": [
+    {
+      "file": "Limiti01012026.zip",
+      "sha256": "a9075f8d839dcb2b409099703da7bdd37cc214f8967fa7372b32305875ad046f",
+      "crs": "EPSG:32632",
+      "selected": [
+        {
+          "COD_RIP": 1,
+          "COD_REG": 1,
+          "DEN_REG": "Piemonte",
+          "Shape_Leng": 1333398.74387,
+          "Shape_Area": 25386727821.8
+        },
+        {
+          "COD_RIP": 1,
+          "COD_REG": 2,
+          "DEN_REG": "Valle d'Aosta/Vallée d'Aoste",
+          "Shape_Leng": 325835.950179,
+          "Shape_Area": 3260842686.06
+        },
+        {
+          "COD_RIP": 1,
+          "COD_REG": 3,
+          "DEN_REG": "Lombardia",
+          "Shape_Leng": 1511121.88203,
+          "Shape_Area": 23863088101.0
+        },
+        {
+          "COD_RIP": 2,
+          "COD_REG": 4,
+          "DEN_REG": "Trentino-Alto Adige/Südtirol",
+          "Shape_Leng": 859969.881421,
+          "Shape_Area": 13604704802.6
+        },
+        {
+          "COD_RIP": 2,
+          "COD_REG": 5,
+          "DEN_REG": "Veneto",
+          "Shape_Leng": 1163720.9672,
+          "Shape_Area": 18355235547.0
+        },
+        {
+          "COD_RIP": 2,
+          "COD_REG": 6,
+          "DEN_REG": "Friuli-Venezia Giulia",
+          "Shape_Leng": 774460.738486,
+          "Shape_Area": 7933295956.99
+        },
+        {
+          "COD_RIP": 1,
+          "COD_REG": 7,
+          "DEN_REG": "Liguria",
+          "Shape_Leng": 1121496.01401,
+          "Shape_Area": 5417622796.1
+        },
+        {
+          "COD_RIP": 2,
+          "COD_REG": 8,
+          "DEN_REG": "Emilia-Romagna",
+          "Shape_Leng": 1284836.34652,
+          "Shape_Area": 22501812507.2
+        },
+        {
+          "COD_RIP": 3,
+          "COD_REG": 9,
+          "DEN_REG": "Toscana",
+          "Shape_Leng": 1553593.58697,
+          "Shape_Area": 22989803181.6
+        },
+        {
+          "COD_RIP": 3,
+          "COD_REG": 10,
+          "DEN_REG": "Umbria",
+          "Shape_Leng": 671409.068616,
+          "Shape_Area": 8464202685.73
+        },
+        {
+          "COD_RIP": 3,
+          "COD_REG": 11,
+          "DEN_REG": "Marche",
+          "Shape_Leng": 711960.357665,
+          "Shape_Area": 9346018846.2
+        },
+        {
+          "COD_RIP": 3,
+          "COD_REG": 12,
+          "DEN_REG": "Lazio",
+          "Shape_Leng": 1222649.40197,
+          "Shape_Area": 17239366235.4
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 13,
+          "DEN_REG": "Abruzzo",
+          "Shape_Leng": 675329.283638,
+          "Shape_Area": 10831715369.7
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 14,
+          "DEN_REG": "Molise",
+          "Shape_Leng": 475162.194545,
+          "Shape_Area": 4460562761.47
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 15,
+          "DEN_REG": "Campania",
+          "Shape_Leng": 1148329.0711,
+          "Shape_Area": 13675723739.0
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 16,
+          "DEN_REG": "Puglia",
+          "Shape_Leng": 1573119.61509,
+          "Shape_Area": 19542704451.7
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 17,
+          "DEN_REG": "Basilicata",
+          "Shape_Leng": 678459.189263,
+          "Shape_Area": 10073185397.9
+        },
+        {
+          "COD_RIP": 4,
+          "COD_REG": 18,
+          "DEN_REG": "Calabria",
+          "Shape_Leng": 965664.223662,
+          "Shape_Area": 15219297662.6
+        },
+        {
+          "COD_RIP": 5,
+          "COD_REG": 19,
+          "DEN_REG": "Sicilia",
+          "Shape_Leng": 1787489.0698,
+          "Shape_Area": 25835308181.0
+        },
+        {
+          "COD_RIP": 5,
+          "COD_REG": 20,
+          "DEN_REG": "Sardegna",
+          "Shape_Leng": 2160833.15756,
+          "Shape_Area": 24108538923.0
+        }
+      ],
+      "repairs": "none"
+    },
+    {
+      "file": "World_12NM_v4_20231025.zip",
+      "sha256": "1927a50accdb717745e7fe5c39d1e7caf6d2959ca222cb359c615b124f2433c6",
+      "crs": "EPSG:4326",
+      "selected": [
+        {
+          "MRGID": 49023,
+          "GEONAME": "Italian 12 NM",
+          "POL_TYPE": "12NM",
+          "MRGID_TER1": 2133,
+          "TERRITORY1": "Italy",
+          "MRGID_SOV1": 2133,
+          "SOVEREIGN1": "Italy",
+          "ISO_TER1": "ITA",
+          "X_1": 13.06617,
+          "Y_1": 40.1956,
+          "MRGID_EEZ": 5682,
+          "AREA_KM2": 108928,
+          "ISO_SOV1": "ITA",
+          "UN_SOV1": 380,
+          "UN_TER1": 380
+        }
+      ],
+      "repairs": "none"
+    },
+    {
+      "file": "World_Internal_Waters_v4_20231025.zip",
+      "sha256": "9c842a8711a0d84e5710316d5d7f8e7889367daeef40f81c9098f43d26edda97",
+      "crs": "EPSG:4326",
+      "selected": [
+        {
+          "MRGID": 49479,
+          "GEONAME": "Italian Internal Waters",
+          "POL_TYPE": "Internal waters",
+          "MRGID_TER1": 2133,
+          "TERRITORY1": "Italy",
+          "MRGID_SOV1": 2133,
+          "SOVEREIGN1": "Italy",
+          "ISO_TER1": "ITA",
+          "X_1": 13.53295,
+          "Y_1": 40.88013,
+          "MRGID_EEZ": 5682,
+          "AREA_KM2": 46311,
+          "ISO_SOV1": "ITA",
+          "UN_SOV1": 380,
+          "UN_TER1": 380
+        }
+      ],
+      "repairs": "none"
+    }
+  ],
+  "outputs": {
+    "italy_land.geojson": {
+      "sha256": "26b1316e25967263a75e9fc82748e45d53ec07a751850e34b3c6257d0e50801c",
+      "bounds": [
+        6.626621418032803,
+        35.49285258519539,
+        18.520381593345082,
+        47.09178374125456
+      ],
+      "polygons": 401,
+      "vertices": 480444
+    },
+    "italy_waters.geojson": {
+      "sha256": "a04d508febba4cd56325b6d2cd44742a568cfda6bc998a7addcbe0a7c646c998",
+      "bounds": [
+        7.528611111113946,
+        35.292259800149736,
+        18.781723500139492,
+        45.80891370810156
+      ],
+      "polygons": 12,
+      "vertices": 170349
+    }
+  },
+  "consistency": {
+    "land_water_overlap_km2": 874.8044927641018,
+    "water_components": 12,
+    "land_components": 401,
+    "policy": "No snapping, buffering, simplification or geometry repairs; land takes priority."
+  }
+}

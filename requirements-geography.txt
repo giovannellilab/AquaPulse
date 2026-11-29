@@ -1,0 +1,3 @@
+# One-time preparation only; not needed by the listener.
+-r requirements.txt
+pyshp>=2.3,<3

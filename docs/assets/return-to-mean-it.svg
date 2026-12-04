@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" role="img" aria-labelledby="title desc" xml:lang="it">
+<title id="title">Risposta geochimica / Risposta microbica</title><desc id="desc">Condizioni iniziali ignote; Finestra di risposta: 12 h; Campionamenti ripetuti. Traiettorie ipotetiche, non dati osservati.</desc>
+<rect width="960" height="650" fill="white"/><g font-family="Arial, Helvetica, sans-serif" fill="#101010">
+<rect x="90" y="60" width="230" height="190" fill="#f1f1f1"/><rect x="90" y="320" width="230" height="190" fill="#f1f1f1"/>
+<path d="M320 60H360V250H320ZM320 320H360V510H320Z" fill="#ff6500" opacity=".12"/>
+<path d="M90 60V250H920M90 320V510H920" stroke="#101010" stroke-width="2" fill="none"/>
+<path d="M90 215H920M90 475H920" stroke="#888" stroke-dasharray="8 7" fill="none"/>
+<path d="M320 60V510" stroke="#666" stroke-dasharray="6 6" fill="none"/>
+<path d="M100 215Q135 207 170 217T240 213T310 215M100 475Q135 467 170 477T240 473T310 475" stroke="#999" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<path d="M320 215V82C350 75 372 110 400 145S460 188 510 198S570 205 610 201S680 220 720 210S800 216 915 215" stroke="#ff6500" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M320 475C355 475 375 460 410 416S465 346 505 362S560 409 610 438S680 470 725 465S810 479 915 475" stroke="#238d82" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g font-size="24" font-weight="bold"><text x="90" y="38" fill="#c94f00">A · Risposta geochimica</text><text x="90" y="298" fill="#238d82">B · Risposta microbica</text></g>
+<g font-size="17"><text x="205" y="143" text-anchor="middle">Condizioni iniziali ignote</text><text x="205" y="403" text-anchor="middle">Condizioni iniziali ignote</text><text x="560" y="102" fill="#c94f00">Anomalia di idrogeno</text><text x="550" y="350" fill="#238d82">Possibile risposta biologica ritardata</text><text transform="translate(32 155) rotate(-90)" text-anchor="middle">Risposta relativa</text><text transform="translate(32 415) rotate(-90)" text-anchor="middle">Risposta relativa</text></g>
+<path d="M320 524V535H360V524" fill="none" stroke="#c94f00" stroke-width="2"/><text x="370" y="535" font-size="17" fill="#c94f00">Finestra di risposta: 12 h</text>
+<path d="M356 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M373 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M393 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M421 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M461 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M516 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M586 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M671 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M781 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/><path d="M911 495l8 8m-8 0l8 -8" stroke="#101010" stroke-width="1.7"/>
+<text x="320" y="568" text-anchor="middle" font-size="18" font-weight="bold">Terremoto</text><text x="690" y="568" text-anchor="middle" font-size="18">Campionamenti ripetuti</text><path d="M320 590H920l-10 -5m10 5l-10 5" fill="none" stroke="#101010" stroke-width="2"/><text x="620" y="622" text-anchor="middle" font-size="20">Tempo · da giorni a mesi</text></g></svg>

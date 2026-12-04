@@ -1,0 +1,217 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema_version": 1,
+    "dataset_kind": "synthetic",
+    "published_at": "2026-11-29T20:28:43Z",
+    "source": "Synthetic development fixture — no INGV observations",
+    "policy_id": "public-demo-m4-offshore5-v1",
+    "description": "All epicentres, solutions and response associations are synthetic. Not monitoring information.",
+    "public_criteria": {
+      "min_magnitude": 4,
+      "max_offshore_distance_km": 5
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "demo-001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.8,
+          42
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-29T14:28:43Z",
+        "location": "Synthetic epicentre — central Italy",
+        "magnitude": 2.3,
+        "magnitude_type": "ML",
+        "depth_km": 8,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": false,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.2,
+          40.6
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-29T00:28:43Z",
+        "location": "Synthetic epicentre — southern Italy",
+        "magnitude": 4.4,
+        "magnitude_type": "ML",
+        "depth_km": 12,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": true,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-003",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.2,
+          42.7
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-27T20:28:43Z",
+        "location": "Synthetic epicentre — central Apennines",
+        "magnitude": 4.8,
+        "magnitude_type": "Mw",
+        "depth_km": 10,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": true,
+        "response_status": "activated",
+        "campaign_id": "DEMO-RESPONSE-A"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7,
+          43.9
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-23T20:28:43Z",
+        "location": "Synthetic epicentre — Tuscany",
+        "magnitude": 1.2,
+        "magnitude_type": "ML",
+        "depth_km": 6,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": false,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-005",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.3,
+          38.3
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-17T20:28:43Z",
+        "location": "Synthetic epicentre — coastal Sicily",
+        "magnitude": 4.1,
+        "magnitude_type": "Md",
+        "depth_km": 15,
+        "geographic_class": "nearshore",
+        "distance_to_land_km": 3.2,
+        "italy_event": true,
+        "pulse_event": true,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-006",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5,
+          46.2
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-11-05T20:28:43Z",
+        "location": null,
+        "magnitude": null,
+        "magnitude_type": null,
+        "depth_km": null,
+        "geographic_class": "outside",
+        "distance_to_land_km": null,
+        "italy_event": false,
+        "pulse_event": false,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-007",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.3,
+          37.9
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-10-15T20:28:43Z",
+        "location": "Synthetic epicentre — Sicily",
+        "magnitude": 5.1,
+        "magnitude_type": "Mwp",
+        "depth_km": 23,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": true,
+        "response_status": "activated",
+        "campaign_id": "DEMO-RESPONSE-A"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-008",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.8,
+          40.5
+        ]
+      },
+      "properties": {
+        "event_id": null,
+        "origin_time": "2026-09-30T20:28:43Z",
+        "location": "Synthetic epicentre — Sardinia",
+        "magnitude": 2,
+        "magnitude_type": "ML",
+        "depth_km": 17,
+        "geographic_class": "onshore",
+        "distance_to_land_km": 0,
+        "italy_event": true,
+        "pulse_event": false,
+        "response_status": "none",
+        "campaign_id": null
+      }
+    }
+  ]
+}

@@ -149,6 +149,27 @@ Each campaign should be associated with its initiating INGV `eventId`, but shoul
 
 Large files such as seismic waveforms, raster maps and geophysical outputs will remain ordinary files associated with the event database, rather than being embedded inside SQLite.
 
+### Public campaign records — agreed v0.4 design (not implemented)
+
+A PULSE campaign is a scientific investigation initiated in response to a seismic perturbation. It may encompass multiple related earthquakes, multiple sampling locations and repeated field deployments over several months.
+
+Each campaign will have an independent, permanent identifier, for example `PULSE-2027-001`, and a dedicated public page at `/campaigns/PULSE-2027-001/`. This is an identifier/path example, not an activated campaign.
+
+Future campaign cards will include a representative field photograph, campaign identifier and geographical title, trigger earthquake magnitude and date, campaign status, numbers of sampling sites and field deployments, a brief scientific description and a link to the individual campaign page.
+
+The four agreed public campaign statuses are **Rapid response**, **Monitoring ongoing**, **Analysis ongoing** and **Completed**. They describe the scientific campaign lifecycle, independently of AquaPulse earthquake classifications and activation states. The operational phases below describe activities rather than additional public statuses.
+
+Individual campaign pages will progressively incorporate:
+
+- **Overview:** trigger earthquake, geological setting and scientific objectives.
+- **Field operations:** deployment timeline, photographs and field reports.
+- **Observatory:** earthquake sequence, sampling locations and seismic array.
+- **Scientific observations:** geochemical and microbiological findings.
+- **Research outputs:** publications, datasets and associated repositories.
+- **Contributors:** participating researchers and institutions.
+
+The first real campaign will establish the reusable page structure. No campaign management software, database tables, page generators, templates or additional infrastructure are implemented at this stage.
+
 ### Campaign lifetime
 
 The lifetime of a PULSE campaign should be distinguished from the lifetime of its field deployment.
@@ -256,3 +277,24 @@ Two principles should guide the development of subsequent modules:
 - Treat each activated earthquake sequence as a persistent scientific campaign, rather than a one-off alert or deployment.
 
 This preserves the simplicity of AquaPulse while providing a coherent infrastructure for collecting comparable, multidisciplinary datasets across multiple earthquake campaigns over the lifetime of AQUA.
+### Public bilingual website — v0.4 local implementation
+
+The public website now has a root language entry point and independent `/en/` and `/it/` static pages. On root access, a stored explicit language choice takes precedence over the browser’s first preferred language (Italian selects Italian; all others select English). Direct language URLs stay in the requested language. Native IT / EN links work without JavaScript; with JavaScript they remember the explicit choice and preserve the section anchor.
+
+Both pages share styles, logos, photographs, funding identity, catalogue and one observatory implementation. A small presentation dictionary localizes dynamic labels, dates, numbers and error messages using the document language. Scientific data, source place descriptions, classifications and filtering are unchanged. Static relative paths support domain-root and repository-prefix hosting. No build system, CMS, translation service or geolocation is used.
+
+The finalized Team and Open Science sections are published in both local pages; team profiles remain on the AQUA project website. The Italian science figure is available and used. Campaign page architecture above remains planned, with no campaign management infrastructure. Publication, real public catalogue export, DNS and rendered desktop/mobile acceptance remain pending; this revision neither deploys nor changes the operational listener.
+
+### First bilingual release preparation — pre-operational Observatory
+
+The initial English/Italian public release is prepared from the existing `docs/` Pages source folder. The earlier synthetic public demonstration is superseded: its regression data now lives outside the publication directory in `tests/fixtures/`. The public GeoJSON is an empty FeatureCollection with `dataset_kind=pre-operational` and `published_at=null`. This state requires no events, unavailable counters (em dashes), no fabricated catalogue date and explicit messaging that the empty map is not evidence of no earthquakes. The basemap, extent, attribution, legend and period controls remain available. No live catalogue publication is implemented.
+
+The existing single catalogue loader and observed-catalogue interface are retained for subsequent integration. Future live publication must provide validated observed metadata and the approved public scientific policy, independently of operational test settings; scientific criteria are not changed here. Actual empty observed catalogues can report zero; the pre-operational release cannot. Public map failure must continue to be independent of listener acquisition and private notifications.
+
+GitHub Pages source configuration excludes development/test/operations documentation, explicitly includes bundled Leaflet assets and supports repository-prefix and custom-domain paths. No Pages settings, deployment, DNS or listener changes are performed. The funding graphic was actually 250 px wide; 125 px would undershoot the nominal 1 cm embedded-emblem minimum, so shared CSS uses 150 px (about 44.5 px embedded-flag height) with retained clear space and unchanged acknowledgements. Final desktop/mobile legibility and the hosted Pages output remain release checks; numerical sizing is not visual acceptance.
+
+### v0.4 public website release
+
+v0.4 releases the finalized bilingual public website, with the approved scientific/editorial content, branding and map launch countdown. It does not mark the operational launch, scheduled for 1 April 2027 at 00:00 Europe/Rome. AquaPulse remains under operational testing; the public catalogue is empty and explicitly pre-operational, and live public export remains deferred. Countdown expiry never activates live data.
+
+The release publication source is `main:/docs`. Relative paths already support the future `pulse.projectaqua.eu` domain, but no CNAME/custom-domain activation is included until DNS is ready. Operational listener code, scientific criteria, configuration, data, notifications, services and Raspberry Pi deployment are outside this release. Public campaign management remains planned rather than implemented.

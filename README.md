@@ -141,3 +141,15 @@ covered by the software license.
 AquaPulse is developed within AQUA, funded by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (Grant Agreement No. 101229475, ERC-2025-CoG).
 
 **Listening to trouble since 2026.**
+
+## Public PULSE website — v0.4
+
+The buildless bilingual website lives in [`docs/`](docs/index.html): a root language entry point, complete English (`en/`) and Italian (`it/`) pages, shared CSS/JavaScript and locally bundled Leaflet. It uses the approved PULSE identity and a **pre-operational Observatory**: the interactive basemap is retained, with an empty public catalogue, unavailable counts shown as em dashes and no invented update timestamp. The empty map does not indicate an absence of earthquakes; AquaPulse is undergoing operational testing. Synthetic records are retained only in `tests/fixtures/`, outside the website. Public candidate classifications must come from a future export using the public scientific policy (currently magnitude ≥ 4.0 and Italian waters within 5 km of land), independently of temporary operational test settings.
+
+Preview from the repository root without starting or changing AquaPulse:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open `http://127.0.0.1:8000/` for language selection, or `/en/` and `/it/` directly. The root follows the browser’s preferred language unless an explicit IT / EN selection was stored locally; direct language URLs always stay in that language. Ctrl-C stops only that preview server. No build, package installation, credentials or database connection is required. Website-only checks: `node --test docs/tests/*.test.mjs`. See [`docs/README.md`](docs/README.md) for the fixture contract, attribution, fallback behaviour and verification limits. [`docs/operations.md`](docs/operations.md) is preserved. The first bilingual public website release uses GitHub Pages with `main:/docs`. This website release is separate from the PULSE operational launch scheduled for **1 April 2027 at midnight Europe/Rome**; AquaPulse remains under operational testing and live public catalogue integration is deferred. `docs/_config.yml` excludes development/test/operational documentation and explicitly includes bundled Leaflet assets. Relative paths support both `https://giovannellilab.github.io/AquaPulse/` and `https://pulse.projectaqua.eu/`. Custom-domain activation remains deferred until DNS is ready. The public website release does not update or restart the operational listener or Raspberry Pi. The complete validation results and distinction between source checks and deployment verification are recorded in the changelog and release report.

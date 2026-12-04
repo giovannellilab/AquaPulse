@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="PULSE is the earthquake fast response research team of the ERC AQUA project, exploring seismic activity, geological hydrogen and subsurface microbial life.">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="it" href="../it/">
+  <title>PULSE — When the Earth moves, we listen.</title>
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="../assets/observatory.mjs"></script>
+  <script type="module" src="../assets/countdown.mjs"></script>
+  <script type="module" src="../assets/language.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="#main" aria-label="PULSE home">
+      <img src="../assets/pulse.svg" width="280" height="60" alt="PULSE — ERC AQUA Project — Earthquake Fast Response Team">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#observatory">Observatory</a>
+      <a href="#science">The science</a>
+      <a href="#response">Rapid response</a>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="aqua-reference" href="https://www.projectaqua.eu/" aria-label="Visit the ERC AQUA project website"><img src="../assets/AQUA_logo.svg" width="132" height="44" alt="AQUA — ERC research project"></a>
+    <div class="language-selector" role="group" aria-label="Language">
+      <a href="../it/" lang="it" hreflang="it" data-language="it">IT</a><span aria-hidden="true"> / </span><a href="../en/" lang="en" hreflang="en" data-language="en" aria-current="page">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="introduction shell" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Earthquake fast response research</p>
+        <h1 id="intro-title">When the Earth moves,<br><span>we listen.</span></h1>
+      </div>
+      <div class="intro-copy">
+        <p>PULSE is the Earthquake Fast Response Team of the ERC AQUA project.</p>
+        <p>We investigate how earthquakes affect microbial life beneath the Earth's surface, with particular interest in the generation and release of geological hydrogen and its role in sustaining subsurface ecosystems.</p>
+      </div>
+    </section>
+
+    <section id="observatory" class="observatory" aria-labelledby="observatory-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Seismic observatory</p><h2 id="observatory-title">A window into a moving Earth.</h2></div>
+          <p class="section-aside">Italy and the surrounding region<br>Operational testing</p>
+        </div>
+        <p>PULSE continuously monitors seismic activity across Italy and the surrounding region, identifying earthquakes that offer opportunities to investigate the response of subsurface microbial ecosystems to seismic perturbations.</p>
+        <div class="observatory-toolbar">
+          <fieldset class="period-control" id="period-control" aria-describedby="period-note">
+            <legend>Observation period</legend>
+            <div class="period-buttons">
+              <button type="button" data-days="1" aria-pressed="false" disabled>24 hours</button>
+              <button type="button" data-days="7" aria-pressed="true" disabled>7 days</button>
+              <button type="button" data-days="30" aria-pressed="false" disabled>30 days</button>
+              <button type="button" data-days="all" aria-pressed="false" disabled>All available</button>
+            </div>
+          </fieldset>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="symbol monitored" aria-hidden="true"></i>Monitored</span>
+            <span><i class="symbol candidate" aria-hidden="true"></i>PULSE candidate</span>
+            <span><i class="symbol activated" aria-hidden="true"></i>Scientific response</span>
+          </div>
+        </div>
+        <div class="statistics" aria-live="polite" aria-atomic="true" id="statistics">
+          <div><span id="count-monitored" class="stat-number">—</span><span>Earthquakes</span></div>
+          <div><span id="count-candidates" class="stat-number">—</span><span>PULSE candidates</span></div>
+          <div><span id="count-campaigns" class="stat-number">—</span><span>Activated campaigns</span></div>
+          <p id="period-note">Observation counts and period results are unavailable during operational testing.</p>
+        </div>
+        <div class="map-frame">
+          <div id="map" role="region" aria-label="Interactive earthquake map of Italy and the surrounding region" tabindex="0"></div>
+          <div class="launch-overlay" id="launch-countdown">
+            <p class="launch-title">PULSE Observatory</p>
+            <p class="launch-date"><time datetime="2027-04-01T00:00:00+02:00">Launching 1 April 2027</time></p>
+            <div class="launch-clock" role="timer" aria-live="off" aria-label="Time remaining until the PULSE launch" hidden>
+              <div><span class="launch-number" data-unit="days">00</span><span class="launch-unit">Days</span></div>
+              <div><span class="launch-number" data-unit="hours">00</span><span class="launch-unit">Hours</span></div>
+              <div><span class="launch-number" data-unit="minutes">00</span><span class="launch-unit">Minutes</span></div>
+              <div><span class="launch-number" data-unit="seconds">00</span><span class="launch-unit">Seconds</span></div>
+            </div>
+            <p class="launch-notice" id="catalogue-notice">Monitoring infrastructure currently under testing. Live earthquake observations will become available following the operational launch.</p>
+          </div>
+          <p class="map-demo-label" id="map-demo-label" hidden>OBSERVATIONS NOT YET AVAILABLE</p>
+        </div>
+        <p class="map-notice" id="map-notice" role="status" hidden></p>
+        <p class="catalogue-status" id="catalogue-status" role="status">No public earthquake observations are available yet. The empty map does not mean that no earthquakes have occurred.</p>
+        <noscript><p class="catalogue-status">JavaScript is required for the interactive map and period controls. Public earthquake observations are not yet available.</p></noscript>
+        <div class="catalogue-provenance">
+          <p id="catalogue-source">Public earthquake observations are not yet available.</p>
+          <p>Published: <time id="published-at">—</time></p>
+        </div>
+        <details class="record-details" id="record-details">
+          <summary>Earthquake records <span id="record-summary">not yet available</span></summary>
+          <p class="record-help">No public earthquake observations are available yet. The empty map does not mean that no earthquakes have occurred.</p>
+          <ul id="event-records" class="event-records"></ul>
+        </details>
+        <div class="selection-note">
+          <strong>Public scientific selection</strong>
+          <p>Reported magnitude ≥ 4.0; Italian land, or Italian waters within 5 km of Italian land, alongside the published geographical and scientific criteria. Candidate classifications are supplied by the catalogue, never calculated in this browser. A candidate is an invitation to scientific assessment, not an automatic field activation.</p>
+        </div>
+        <p class="data-credit">AquaPulse acquires earthquake data from the public seismic catalogue of the Istituto Nazionale di Geofisica e Vulcanologia (INGV).</p>
+        <p class="data-disclaimer">Public catalogue integration is deferred until operational testing is complete. INGV is a data provider; source references do not imply partnership or endorsement.</p>
+      </div>
+    </section>
+
+    <section id="science" class="editorial-section shell" aria-labelledby="science-title">
+      <div class="section-lead"><p class="eyebrow">The science</p><h2 id="science-title">When earthquakes perturb the deep biosphere.</h2></div>
+      <div class="editorial-copy">
+        <h3>Earthquakes as natural experiments in subsurface microbiology</h3>
+        <p>A vast microbial biosphere inhabits the Earth's crust, sustained in part by chemical energy generated through geological processes. Among the compounds connecting geological activity and microbial metabolism, hydrogen occupies a particularly important position.</p>
+        <p>Earthquakes may alter the availability of hydrogen and other energy sources for subsurface microorganisms. Rock fracturing, changes in permeability, renewed water–rock interactions and the mobilization of deeply sourced fluids and gases may temporarily reshape the chemical environments in which these organisms live.</p>
+        <p>PULSE uses earthquakes as natural perturbation experiments to investigate the response of the subsurface biosphere. Do earthquakes increase the availability of geological hydrogen? Does this stimulate microbial activity or alter the composition and functioning of microbial communities? How rapidly does the biosphere respond, and how long do these responses persist?</p>
+        <p>Understanding these processes is central to the ERC AQUA project and its investigation of the role of microorganisms in the geological hydrogen cycle.</p>
+        <h3>Reading the biological response</h3>
+        <p>Interpreting the response of subsurface microorganisms to an earthquake requires understanding the physical and chemical perturbations to which they are exposed. PULSE therefore integrates microbiological investigations with fluid and gas geochemistry and passive seismology.</p>
+        <p><strong>Microbiology.</strong> We investigate temporal changes in microbial community composition, metabolic potential and activity, with particular attention to hydrogen-cycling microorganisms and their response to changes in chemical energy availability.</p>
+        <p><strong>Fluid and gas geochemistry.</strong> We characterize the chemical and isotopic composition of fluids and gases emerging at the surface. Particular attention is given to detecting the generation and release of hydrogen and other deeply sourced volatiles, identifying changes in fluid provenance and constraining the geochemical processes that may drive microbial responses.</p>
+        <p><strong>Passive seismology.</strong> We deploy temporary arrays of seismic sensors to characterize aftershock sequences and investigate their spatial and temporal evolution. These observations may reveal patterns associated with fluid migration through the fractured crust, providing a physical context for the geochemical and microbiological observations.</p>
+        <p>The integration of these datasets allows us to investigate microbial responses in relation to the geological processes that sustain and perturb subsurface ecosystems. It also provides a rare opportunity to acquire coordinated seismic, geochemical and microbiological observations following earthquakes.</p>
+        <h3>Return to the mean: capturing the biological response</h3>
+        <p>Establishing long-term microbiological and geochemical baselines at every location potentially affected by an earthquake is practically impossible. PULSE addresses this limitation through a rapid-response experimental strategy based on the temporal evolution of a perturbed system.</p>
+        <p>Our objective is to initiate field sampling within 12 hours of a selected earthquake, capturing the earliest accessible stages of the geochemical and biological response. Repeated sampling over the following days, weeks and months allows us to investigate how microbial communities and their chemical environments evolve following the disturbance.</p>
+        <figure style="margin: 1.5rem 0;">
+          <img src="../assets/return-to-mean-en.svg" width="960" height="650" style="width:100%;height:auto;" alt="Hypothetical hydrogen anomaly and delayed microbial response following an earthquake, with rapid response and repeated sampling." loading="lazy">
+          <figcaption>Hypothetical geochemical and microbial trajectories following an earthquake. The curves illustrate one possible response, including a biological lag, rather than a prediction or observational result.</figcaption>
+        </figure>
+        <p>If an earthquake produces a transient increase in hydrogen availability, we may observe a corresponding microbial response, potentially followed by a gradual return towards background conditions as the perturbation subsides. The timing, magnitude and persistence of these changes can provide insights into the sensitivity and resilience of subsurface microbial ecosystems.</p>
+        <p>We refer to this experimental strategy as the return-to-the-mean approach. Rather than relying exclusively on pre-earthquake observations, we investigate the post-disturbance trajectory of the system, using repeated measurements to constrain its background variability and the evolution of earthquake-associated anomalies.</p>
+        <p class="research-note">A return to background conditions is a hypothesis to be tested, not an assumed outcome. Delayed microbial responses, persistent changes and the absence of detectable responses are equally informative.</p>
+        <p>By applying this approach across multiple earthquakes and geological settings, PULSE aims to understand how episodic geological disturbances influence the activity, functioning and hydrogen metabolism of the deep biosphere.</p>
+      </div>
+    </section>
+
+    <section id="response" class="response-section" aria-labelledby="response-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">Rapid response</p><h2 id="response-title">Observe the event.<br>Follow the change.</h2></div><p class="response-intro">Earthquakes cannot be scheduled. Studying their effects on subsurface microbial ecosystems requires a dedicated infrastructure capable of identifying events of scientific interest, mobilizing researchers and initiating field observations within hours.</p></div>
+      </div>
+      <figure class="response-fieldwork">
+        <img src="../assets/pulse-fieldwork.png" width="2172" height="724" alt="Field team with sampling equipment beside two vehicles displaying proposed PULSE livery in an open, dry landscape." loading="lazy">
+        <figcaption class="shell">Field research operations. Proposed PULSE vehicle livery shown for illustrative purposes.</figcaption>
+      </figure>
+      <div class="shell">
+        <ol class="response-sequence">
+          <li><h3>Listen &amp; characterize</h3><p>Our dedicated monitoring infrastructure, AquaPulse, continuously acquires earthquake data from the Italian National Institute of Geophysics and Volcanology (INGV). Earthquakes meeting our scientific selection criteria trigger an automatic notification to the response team.</p><p>The seismic source, geological setting and distribution of springs and fluid emissions are evaluated to identify sampling locations and design the field campaign.</p></li>
+          <li><h3>Mobilize &amp; sample</h3><p>Our objective is to reach the affected area and initiate sampling within 12 hours of a selected earthquake. Dedicated field vehicles, portable analytical instrumentation and standardized sampling protocols will allow the team to work across different geological environments.</p></li>
+          <li><h3>Return &amp; monitor</h3><p>The initial deployment is followed by repeated sampling campaigns over the following weeks and months. Seismic monitoring and coordinated geochemical and microbiological observations allow us to investigate the evolution of the perturbation and the response of subsurface microbial ecosystems.</p></li>
+        </ol>
+        <p class="response-domains-intro">Field investigations integrate:</p>
+        <ul class="response-domains">
+          <li><strong>Fluid geochemistry:</strong> physicochemical parameters, dissolved species and elemental composition.</li>
+          <li><strong>Gas geochemistry:</strong> composition of dissolved and free gases, with particular attention to hydrogen.</li>
+          <li><strong>Isotope geochemistry:</strong> stable isotopes and noble gas isotopes to constrain fluid provenance, gas generation and deep volatile contributions.</li>
+          <li><strong>Microbiology:</strong> microbial community composition, metabolic potential and activity, with particular emphasis on hydrogen metabolism.</li>
+          <li><strong>Passive seismology:</strong> deployment of temporary seismic arrays to characterize aftershocks and investigate potential fluid migration.</li>
+        </ul>
+        <p class="response-boundary"><em>PULSE is a scientific research initiative, not an emergency response or civil protection service. Field activities are conducted subject to safety conditions and access restrictions.</em></p>
+      </div>
+    </section>
+
+    <section id="campaigns" class="compact-section shell" aria-labelledby="campaigns-title">
+      <div><p class="eyebrow">Campaigns</p><h2 id="campaigns-title">Following the disturbance.</h2></div>
+      <div><p>Each PULSE campaign begins with a seismic event and follows the evolution of the subsurface environment and its microbial communities over time.</p><p>From the initial rapid-response deployment to subsequent sampling and monitoring, we document our field investigations, scientific observations and emerging results. Campaign records will be progressively updated as fieldwork advances and analytical results become available.</p><p class="muted"><em>No PULSE campaigns have been activated yet. Campaign records will appear here following our first scientific deployment.</em></p></div>
+    </section>
+    <section id="team" class="compact-section shell" aria-labelledby="team-title">
+      <div><p class="eyebrow">Team &amp; partners</p><h2 id="team-title">A shared investigation.</h2></div>
+      <div><p>PULSE is the Earthquake Fast Response Team of the ERC AQUA project, bringing together expertise in subsurface microbiology, geochemistry and seismology.</p><p><a href="https://www.projectaqua.eu/">Meet the AQUA team</a></p></div>
+    </section>
+    <section id="open-science" class="open-section" aria-labelledby="open-title">
+      <div class="shell compact-section">
+        <div><p class="eyebrow">Open science</p><h2 id="open-title">Curiosity, in the open.</h2></div>
+        <div><p>PULSE is committed to open and reproducible science. Our research findings, datasets and methodological developments will be made publicly available as the project progresses.</p>
+          <p>AquaPulse, the software infrastructure developed to support earthquake monitoring and scientific response, is openly developed and available on GitHub.</p>
+          <div class="text-links"><a href="https://www.projectaqua.eu/">ERC AQUA project</a><a href="https://github.com/giovannellilab/AquaPulse">AquaPulse source code</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <img src="../assets/pulse.svg" width="195" height="42" alt="PULSE — Earthquake Fast Response Team" loading="lazy">
+    <p>Research at the intersection of<br>seismic activity, hydrogen and life.</p>
+    <a class="aqua-reference" href="https://www.projectaqua.eu/"><img src="../assets/AQUA_logo.svg" width="132" height="44" alt="AQUA — ERC research project" loading="lazy"></a>
+    <div class="funding-identity" aria-label="European Union and ERC funding acknowledgement">
+      <img src="../assets/erc-eu-horizon-europe.png" width="180" height="63" alt="Funded by the European Union. European Research Council — Established by the European Commission." loading="lazy">
+      <p>Funded by the European Union under the Horizon Europe programme (European Research Council Consolidator Grant, AQUA, Grant Agreement No. 101229475). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency (ERCEA). Neither the European Union nor the granting authority can be held responsible for them.</p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m6 11 6-6 6 6M12 5v14"/>
+    </svg>
+  </a>
+</body>
+</html>

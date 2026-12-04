@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema_version": 1,
+    "dataset_kind": "pre-operational",
+    "published_at": null,
+    "source": "Public earthquake observations are not yet available.",
+    "policy_id": "pre-operational"
+  },
+  "features": []
+}

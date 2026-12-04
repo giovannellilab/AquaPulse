@@ -1,0 +1,70 @@
+// Presentation strings only: catalogue values, event IDs and scientific criteria stay unchanged.
+export function language() {
+  return globalThis.document?.documentElement?.lang?.toLowerCase().startsWith('it') ? 'it' : 'en';
+}
+const italian = {
+  'Synthetic development fixture — no INGV observations': 'Dati sintetici di prova per lo sviluppo — nessuna osservazione INGV',
+  'The PULSE monitoring infrastructure is currently undergoing operational testing. Live earthquake observations will become available once testing is complete.': "L'infrastruttura di monitoraggio PULSE è attualmente in fase di collaudo. Le osservazioni sismiche saranno rese disponibili al termine di questa fase.",
+  'OBSERVATIONS NOT YET AVAILABLE': 'OSSERVAZIONI NON ANCORA DISPONIBILI',
+  'Public earthquake observations are not yet available.': 'Le osservazioni sismiche pubbliche non sono ancora disponibili.',
+  'No public earthquake observations are available yet. The empty map does not mean that no earthquakes have occurred.': 'Le osservazioni sismiche pubbliche non sono ancora disponibili. La mappa vuota non indica che non si siano verificati terremoti.',
+  'not yet available': 'non ancora disponibili',
+  'Some basemap tiles are unavailable. The basemap does not indicate earthquake activity.': 'Alcune tessere della mappa di base non sono disponibili. La mappa di base non indica l’attività sismica.',
+  'The interactive map could not be initialized. See the catalogue status below.': 'Impossibile inizializzare la mappa interattiva. Consulta lo stato del catalogo qui sotto.',
+  'The map library is unavailable. See the catalogue status below.': 'La libreria cartografica non è disponibile. Consulta lo stato del catalogo qui sotto.',
+  'Monitoring infrastructure currently under testing. Live earthquake observations will become available following the operational launch.': "Infrastruttura di monitoraggio attualmente in fase di collaudo. Le osservazioni sismiche saranno rese disponibili dopo l'avvio operativo.",
+  'Unavailable': 'Non disponibile',
+  'unavailable': 'non disponibile',
+  'Magnitude type unavailable': 'Tipo di magnitudo non disponibile',
+  'SYNTHETIC RECORD · NOT AN OBSERVATION': 'EVENTO SINTETICO · NON È UN’OSSERVAZIONE',
+  'Published catalogue record': 'Evento del catalogo pubblicato',
+  'Origin': 'Origine', 'Depth': 'Profondità', 'Coordinates': 'Coordinate',
+  'INGV event ID': 'ID evento INGV',
+  'Not applicable (synthetic fixture)': 'Non applicabile (dati sintetici di prova)',
+  'Geographical class': 'Classe geografica',
+  'onshore': 'sulla terraferma', 'nearshore': 'vicino alla costa', 'offshore': 'al largo', 'outside': 'fuori area',
+  'PULSE eligibility': 'Idoneità PULSE',
+  'Candidate for scientific assessment': 'Candidato alla valutazione scientifica',
+  'Not a candidate': 'Non candidato', 'Not supplied': 'Non fornita',
+  'Response state': 'Stato della risposta',
+  'Illustrative activated response': 'Risposta attivata illustrativa',
+  'Activated scientific response': 'Risposta scientifica attivata',
+  'No activated response recorded': 'Nessuna risposta attivata registrata',
+  'Original INGV catalogue entry': 'Evento originale nel catalogo INGV',
+  '{lat}°, {lon}° (latitude, longitude)': '{lat}°, {lon}° (latitudine, longitudine)',
+  'Some basemap tiles are unavailable. Earthquake markers and the record list remain available.': 'Alcune tessere della mappa di base non sono disponibili. Gli indicatori sismici e l’elenco degli eventi restano disponibili.',
+  'The interactive map could not be initialized. Use the earthquake records below.': 'Impossibile inizializzare la mappa interattiva. Consulta gli eventi sismici qui sotto.',
+  'The map library is unavailable. Use the earthquake records below.': 'La libreria cartografica non è disponibile. Consulta gli eventi sismici qui sotto.',
+  'Synthetic demonstration. All earthquakes and response states shown here are illustrative, not real observations or campaigns.': 'Dimostrazione con dati sintetici. Tutti i terremoti e gli stati di risposta mostrati sono illustrativi e non rappresentano osservazioni o campagne reali.',
+  'Published catalogue. Candidate status is supplied by the scientific export; it is not an automatic deployment decision.': 'Catalogo pubblicato. Lo stato di candidato è fornito dall’esportazione scientifica e non determina automaticamente una missione sul campo.',
+  'SYNTHETIC DATA · NOT LIVE': 'DATI SINTETICI · NON IN TEMPO REALE',
+  'PUBLISHED CATALOGUE': 'CATALOGO PUBBLICATO',
+  'Illustrative earthquakes': 'Terremoti illustrativi',
+  'Illustrative PULSE candidates': 'Candidati PULSE illustrativi',
+  'Illustrative activated campaigns': 'Campagne attivate illustrative',
+  'Earthquakes': 'Terremoti', 'PULSE candidates': 'Candidati PULSE', 'Activated campaigns': 'Campagne attivate',
+  'Catalogue source: {source} · Policy: {policy}': 'Fonte del catalogo: {source} · Criteri: {policy}',
+  'Synthetic {magnitude}, {location}. Open earthquake metadata.': 'Evento sintetico {magnitude}, {location}. Apri i metadati del terremoto.',
+  '{magnitude}, {location}. Open earthquake metadata.': '{magnitude}, {location}. Apri i metadati del terremoto.',
+  '({count} synthetic records)': '({count} eventi sintetici)',
+  '({count} records)': '({count} eventi)',
+  'This catalogue is empty.': 'Questo catalogo è vuoto.',
+  'No earthquakes fall within this period.': 'Nessun terremoto rientra in questo periodo.',
+  '{count} synthetic earthquake records shown. Marker size increases with reported magnitude.': '{count} eventi sismici sintetici visualizzati. La dimensione degli indicatori aumenta con la magnitudo riportata.',
+  '{count} earthquake records shown. Marker size increases with reported magnitude.': '{count} eventi sismici visualizzati. La dimensione degli indicatori aumenta con la magnitudo riportata.',
+  ' {count} invalid or duplicate records were omitted.': ' Sono stati omessi {count} eventi non validi o duplicati.',
+  ' Records with unavailable origin times are included.': ' Sono inclusi gli eventi con istante di origine non disponibile.',
+  ' Records with unavailable origin times appear under All available.': ' Gli eventi con istante di origine non disponibile compaiono in Tutti i dati disponibili.',
+  'Catalogue unavailable. Earthquake counts and records cannot be displayed. Please reload this page to retry.': 'Catalogo non disponibile. Impossibile visualizzare i conteggi e gli eventi sismici. Ricarica la pagina per riprovare.',
+  'Catalogue source: unavailable; no observations are inferred.': 'Fonte del catalogo: non disponibile; non viene dedotta alcuna osservazione.',
+  'Zoom in': 'Ingrandisci', 'Zoom out': 'Riduci', 'Close popup': 'Chiudi finestra',
+  'A JavaScript library for interactive maps': 'Una libreria JavaScript per mappe interattive',
+  'contributors': 'contributori',
+};
+export function t(message, values = {}, lang = language()) {
+  const translated = lang === 'it' ? italian[message] ?? message : message;
+  return translated.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
+}
+export function number(value, options = {}) {
+  return new Intl.NumberFormat(language() === 'it' ? 'it-IT' : 'en-GB', { useGrouping: false, maximumFractionDigits: 20, ...options }).format(value);
+}

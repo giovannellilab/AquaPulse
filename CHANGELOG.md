@@ -136,3 +136,30 @@ November 2026
 - Live Telegram/Pillow-map delivery, Healthchecks pause/resume and missing-heartbeat alarms, live positive/nearshore/revision-driven event notifications, systemd restart/reboot behaviour and Raspberry Pi deployment remain to be validated by the PI. No real Telegram or Healthchecks requests were made during this implementation.
 - OpenMaps.fr is a best-effort noncommercial service with usage/attribution obligations; policy changes and source-map accuracy require ongoing review. Map widths are constrained to 1–1000 km for this renderer; scientific thresholds are unchanged.
 - Incoming bot commands, email, public website/dashboard, campaign activation and later scientific modules remain unimplemented.
+
+## v0.4 — Bilingual PULSE public website
+
+4 December 2026
+
+### Public website release
+
+- Released the English and Italian PULSE website from `docs/`, with shared plain CSS/JavaScript, a root language entry point, remembered IT / EN selection and section-preserving language links. Relative paths support GitHub Pages at `/AquaPulse/` and the future custom domain.
+- Integrated the original approved PULSE and AQUA SVGs and the official combined EU/ERC funding identity, with complete bilingual Horizon Europe/ERC Consolidator Grant acknowledgement (AQUA, Grant Agreement No. 101229475). Source artwork, colours and proportions are preserved.
+- Included the approved Science, Rapid Response, Campaigns, Team & Partners and Open Science sections, language-specific return-to-the-mean figures, panoramic fieldwork photograph and native accessible back-to-top link.
+- Retained Leaflet’s interactive basemap, Italian geographical extent, attribution, legend and period controls. The public catalogue is a valid empty pre-operational FeatureCollection, with unavailable counts and update time shown as em dashes. An empty map explicitly does not mean no earthquakes occurred.
+- Added one bilingual map countdown to **1 April 2027, 00:00 Europe/Rome** (31 March 2027, 22:00 UTC). It uses the current time, never becomes negative and hides only the numerals at expiry; the testing notice remains. Expiry never enables live observations automatically.
+- Kept synthetic earthquake records exclusively in offline test fixtures outside `docs/`. Pages configuration excludes tests and development/operational documentation and explicitly includes bundled Leaflet assets. No credentials, operational databases or private notification state are included in website output.
+- Documented future campaign identifiers/pages and the independent scientific campaign lifecycle, without adding campaign management infrastructure.
+
+### Website release versus operational launch
+
+This v0.4 release publishes the public website. It is **not the operational launch** of PULSE, scheduled for **1 April 2027**. AquaPulse remains under operational testing, and live public catalogue integration is deferred to a subsequent development phase. The operational listener, scientific selection criteria, configuration, databases, notifications, systemd services and Raspberry Pi deployment are unchanged by this release.
+
+The custom domain `pulse.projectaqua.eu` is supported by relative asset/language paths, but activation is deferred until DNS is ready. The initial publication target is `https://giovannellilab.github.io/AquaPulse/` using `main:/docs`.
+
+### Validation
+
+- Complete Python suite: **161 passed, 1 opt-in live INGV test skipped**. Notifications, heartbeat delivery and upstream tile/API services are mocked in offline tests; no real notifications were sent.
+- Website suite: **33 passed**, covering catalogue parsing/filtering, marker/popup presentation, failure handling, bilingual routing/preferences/formatting, pre-operational rendering and countdown accuracy/expiry.
+- JavaScript syntax, whitespace, bilingual anchors, intended publication-file checks and HTTP resources under domain-root and repository-prefix hosting passed. Original branding, images, approved scientific content and operational files were preserved.
+- Browser automation was unavailable during implementation; rendered desktop/mobile checks and real map interaction are distinct from the static/module checks. Deployment verification is reported separately from release source validation.

@@ -1,0 +1,9 @@
+# GitHub Pages: publish from the repository /docs directory using Jekyll.
+# Retain these source files locally without exposing development/operations docs.
+exclude:
+  - README.md
+  - operations.md
+  - tests
+# Leaflet is a required static asset, not a Ruby vendor dependency.
+include:
+  - assets/vendor

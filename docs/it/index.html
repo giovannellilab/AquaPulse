@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="PULSE è l&#x27;Earthquake Fast Response Team del progetto ERC AQUA: studia attività sismica, idrogeno geologico e vita microbica nel sottosuolo.">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="it" href="../it/">
+  <title>PULSE — Quando la Terra si muove, noi ascoltiamo.</title>
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="../assets/observatory.mjs"></script>
+  <script type="module" src="../assets/countdown.mjs"></script>
+  <script type="module" src="../assets/language.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <header class="site-header shell">
+    <a class="brand" href="#main" aria-label="Pagina iniziale PULSE">
+      <img src="../assets/pulse.svg" width="280" height="60" alt="PULSE — Progetto ERC AQUA — Earthquake Fast Response Team">
+    </a>
+    <nav aria-label="Navigazione principale">
+      <a href="#observatory">Osservatorio</a>
+      <a href="#science">La scienza</a>
+      <a href="#response">Risposta rapida</a>
+      <a href="#campaigns">Campagne</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="aqua-reference" href="https://www.projectaqua.eu/" aria-label="Visita il sito del progetto ERC AQUA"><img src="../assets/AQUA_logo.svg" width="132" height="44" alt="AQUA — Progetto di ricerca ERC"></a>
+    <div class="language-selector" role="group" aria-label="Lingua">
+      <a href="../it/" lang="it" hreflang="it" data-language="it" aria-current="page">IT</a><span aria-hidden="true"> / </span><a href="../en/" lang="en" hreflang="en" data-language="en">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="introduction shell" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Cacciatori di terremoti</p>
+        <h1 id="intro-title">Quando la Terra si muove,<br><span>noi ascoltiamo.</span></h1>
+      </div>
+      <div class="intro-copy">
+        <p>PULSE è l'Earthquake Fast Response Team del progetto ERC AQUA.</p>
+        <p>Studiamo come i terremoti influenzano la vita microbica nel sottosuolo, con particolare interesse per la generazione e il rilascio di idrogeno geologico e per il suo ruolo nel sostenere gli ecosistemi sotterranei.</p>
+      </div>
+    </section>
+
+    <section id="observatory" class="observatory" aria-labelledby="observatory-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Osservatorio sismico</p><h2 id="observatory-title">Una finestra su una Terra in movimento.</h2></div>
+          <p class="section-aside">Italia e regioni circostanti<br>Collaudo operativo</p>
+        </div>
+        <p>PULSE monitora continuamente l'attività sismica in Italia e nelle regioni circostanti, individuando terremoti che offrono opportunità per studiare la risposta degli ecosistemi microbici del sottosuolo alle perturbazioni sismiche.</p>
+        <div class="observatory-toolbar">
+          <fieldset class="period-control" id="period-control" aria-describedby="period-note">
+            <legend>Periodo di osservazione</legend>
+            <div class="period-buttons">
+              <button type="button" data-days="1" aria-pressed="false" disabled>24 ore</button>
+              <button type="button" data-days="7" aria-pressed="true" disabled>7 giorni</button>
+              <button type="button" data-days="30" aria-pressed="false" disabled>30 giorni</button>
+              <button type="button" data-days="all" aria-pressed="false" disabled>Tutti i dati disponibili</button>
+            </div>
+          </fieldset>
+          <div class="legend" aria-label="Legenda della mappa">
+            <span><i class="symbol monitored" aria-hidden="true"></i>Monitorati</span>
+            <span><i class="symbol candidate" aria-hidden="true"></i>Candidato PULSE</span>
+            <span><i class="symbol activated" aria-hidden="true"></i>Risposta scientifica</span>
+          </div>
+        </div>
+        <div class="statistics" aria-live="polite" aria-atomic="true" id="statistics">
+          <div><span id="count-monitored" class="stat-number">—</span><span>Terremoti</span></div>
+          <div><span id="count-candidates" class="stat-number">—</span><span>Candidati PULSE</span></div>
+          <div><span id="count-campaigns" class="stat-number">—</span><span>Campagne attivate</span></div>
+          <p id="period-note">I conteggi delle osservazioni e i risultati per periodo non sono disponibili durante il collaudo operativo.</p>
+        </div>
+        <div class="map-frame">
+          <div id="map" role="region" aria-label="Mappa interattiva dei terremoti in Italia e nelle regioni circostanti" tabindex="0"></div>
+          <div class="launch-overlay" id="launch-countdown">
+            <p class="launch-title">Osservatorio PULSE</p>
+            <p class="launch-date"><time datetime="2027-04-01T00:00:00+02:00">Avvio operativo: 1° aprile 2027</time></p>
+            <div class="launch-clock" role="timer" aria-live="off" aria-label="Tempo rimanente fino all'avvio operativo di PULSE" hidden>
+              <div><span class="launch-number" data-unit="days">00</span><span class="launch-unit">Giorni</span></div>
+              <div><span class="launch-number" data-unit="hours">00</span><span class="launch-unit">Ore</span></div>
+              <div><span class="launch-number" data-unit="minutes">00</span><span class="launch-unit">Minuti</span></div>
+              <div><span class="launch-number" data-unit="seconds">00</span><span class="launch-unit">Secondi</span></div>
+            </div>
+            <p class="launch-notice" id="catalogue-notice">Infrastruttura di monitoraggio attualmente in fase di collaudo. Le osservazioni sismiche saranno rese disponibili dopo l'avvio operativo.</p>
+          </div>
+          <p class="map-demo-label" id="map-demo-label" hidden>OSSERVAZIONI NON ANCORA DISPONIBILI</p>
+        </div>
+        <p class="map-notice" id="map-notice" role="status" hidden></p>
+        <p class="catalogue-status" id="catalogue-status" role="status">Le osservazioni sismiche pubbliche non sono ancora disponibili. La mappa vuota non indica che non si siano verificati terremoti.</p>
+        <noscript><p class="catalogue-status">JavaScript è necessario per la mappa interattiva e i controlli temporali. Le osservazioni sismiche pubbliche non sono ancora disponibili.</p></noscript>
+        <div class="catalogue-provenance">
+          <p id="catalogue-source">Le osservazioni sismiche pubbliche non sono ancora disponibili.</p>
+          <p>Pubblicato: <time id="published-at">—</time></p>
+        </div>
+        <details class="record-details" id="record-details">
+          <summary>Eventi sismici <span id="record-summary">non ancora disponibili</span></summary>
+          <p class="record-help">Le osservazioni sismiche pubbliche non sono ancora disponibili. La mappa vuota non indica che non si siano verificati terremoti.</p>
+          <ul id="event-records" class="event-records"></ul>
+        </details>
+        <div class="selection-note">
+          <strong>Criteri scientifici di selezione pubblici</strong>
+          <p>Magnitudo riportata ≥ 4,0; territorio italiano oppure acque italiane entro 5 km dalla terraferma italiana, insieme ai criteri geografici e scientifici pubblicati. Le classificazioni dei candidati sono fornite dal catalogo e non vengono mai calcolate nel browser. Un candidato richiede una valutazione scientifica e non determina automaticamente l'attivazione di una campagna.</p>
+        </div>
+        <p class="data-credit">I dati sismici sono acquisiti dal catalogo sismico pubblico dell'Istituto Nazionale di Geofisica e Vulcanologia (INGV).</p>
+        <p class="data-disclaimer">L'integrazione del catalogo pubblico è rinviata al termine del collaudo operativo. INGV è un fornitore di dati; i riferimenti alla fonte non implicano collaborazioni o approvazione.</p>
+      </div>
+    </section>
+
+    <section id="science" class="editorial-section shell" aria-labelledby="science-title">
+      <div class="section-lead"><p class="eyebrow">La scienza</p><h2 id="science-title">Quando i terremoti perturbano la biosfera profonda.</h2></div>
+      <div class="editorial-copy">
+        <h3>I terremoti come esperimenti naturali nella microbiologia del sottosuolo</h3>
+        <p>Una vasta biosfera microbica abita la crosta terrestre, sostenuta in parte dall'energia chimica generata dai processi geologici. Tra i composti che collegano l'attività geologica al metabolismo microbico, l'idrogeno occupa una posizione di particolare rilievo.</p>
+        <p>I terremoti possono modificare la disponibilità di idrogeno e di altre fonti di energia per i microrganismi del sottosuolo. La fratturazione delle rocce, le variazioni di permeabilità, il rinnovarsi delle interazioni acqua–roccia e la mobilizzazione di fluidi e gas di origine profonda possono rimodellare temporaneamente gli ambienti chimici in cui vivono questi organismi.</p>
+        <p>PULSE utilizza i terremoti come esperimenti naturali di perturbazione per studiare la risposta della biosfera del sottosuolo. I terremoti aumentano la disponibilità di idrogeno geologico? Questo stimola l'attività microbica o modifica la composizione e il funzionamento delle comunità microbiche? Con quale rapidità risponde la biosfera e quanto a lungo persistono queste risposte?</p>
+        <p>Comprendere questi processi è centrale per il progetto ERC AQUA e per lo studio del ruolo dei microrganismi nel ciclo geologico dell'idrogeno.</p>
+        <h3>Interpretare la risposta biologica</h3>
+        <p>Interpretare la risposta dei microrganismi del sottosuolo a un terremoto richiede di comprendere le perturbazioni fisiche e chimiche a cui sono esposti. PULSE integra quindi le indagini microbiologiche con la geochimica dei fluidi e dei gas e la sismologia passiva.</p>
+        <p><strong>Microbiologia.</strong> Studiamo le variazioni nel tempo della composizione, del potenziale metabolico e dell'attività delle comunità microbiche, con particolare attenzione ai microrganismi coinvolti nel ciclo dell'idrogeno e alla loro risposta ai cambiamenti nella disponibilità di energia chimica.</p>
+        <p><strong>Geochimica dei fluidi e dei gas.</strong> Caratterizziamo la composizione chimica e isotopica dei fluidi e dei gas che emergono in superficie. Particolare attenzione è rivolta a rilevare la generazione e il rilascio di idrogeno e di altri volatili di origine profonda, a identificare variazioni nella provenienza dei fluidi e a vincolare i processi geochimici che possono determinare le risposte microbiche.</p>
+        <p><strong>Sismologia passiva.</strong> Installiamo reti temporanee di sensori sismici per caratterizzare le sequenze di repliche e studiarne l'evoluzione spaziale e temporale. Queste osservazioni possono rivelare configurazioni associate alla migrazione dei fluidi attraverso la crosta fratturata, fornendo un contesto fisico alle osservazioni geochimiche e microbiologiche.</p>
+        <p>L'integrazione di questi dati permette di studiare le risposte microbiche in relazione ai processi geologici che sostengono e perturbano gli ecosistemi del sottosuolo. Offre inoltre una rara opportunità di acquisire osservazioni sismiche, geochimiche e microbiologiche coordinate dopo un terremoto.</p>
+        <h3>Ritorno alla media: cogliere la risposta biologica</h3>
+        <p>Definire condizioni microbiologiche e geochimiche di riferimento a lungo termine in ogni luogo potenzialmente interessato da un terremoto è praticamente impossibile. PULSE affronta questo limite con una strategia sperimentale di risposta rapida basata sull'evoluzione temporale di un sistema perturbato.</p>
+        <p>Il nostro obiettivo è avviare il campionamento sul campo entro 12 ore da un terremoto selezionato, cogliendo le prime fasi accessibili della risposta geochimica e biologica. Campionamenti ripetuti nei giorni, nelle settimane e nei mesi successivi permettono di studiare come le comunità microbiche e i loro ambienti chimici evolvono dopo la perturbazione.</p>
+        <figure style="margin: 1.5rem 0;">
+          <img src="../assets/return-to-mean-it.svg" width="960" height="650" style="width:100%;height:auto;" alt="Anomalia ipotetica dell&#x27;idrogeno e risposta microbica ritardata dopo un terremoto, con risposta rapida e campionamenti ripetuti." loading="lazy">
+          <figcaption>Traiettorie geochimiche e microbiche ipotetiche dopo un terremoto. Le curve illustrano una possibile risposta, incluso un ritardo biologico, e non rappresentano una previsione o un risultato osservativo.</figcaption>
+        </figure>
+        <p>Se un terremoto produce un aumento transitorio della disponibilità di idrogeno, potremmo osservare una corrispondente risposta microbica, eventualmente seguita da un graduale ritorno verso le condizioni di fondo al diminuire della perturbazione. I tempi, l'entità e la persistenza di questi cambiamenti possono fornire indicazioni sulla sensibilità e sulla resilienza degli ecosistemi microbici del sottosuolo.</p>
+        <p>Definiamo questa strategia sperimentale approccio del ritorno alla media. Invece di basarci esclusivamente su osservazioni precedenti al terremoto, studiamo la traiettoria del sistema dopo la perturbazione, utilizzando misure ripetute per vincolarne la variabilità di fondo e l'evoluzione delle anomalie associate al sisma.</p>
+        <p class="research-note">Il ritorno alle condizioni di fondo è un'ipotesi da verificare, non un esito scontato. Risposte microbiche ritardate, cambiamenti persistenti e assenza di risposte rilevabili sono altrettanto informativi.</p>
+        <p>Applicando questo approccio a più terremoti e contesti geologici, PULSE mira a comprendere come perturbazioni geologiche episodiche influenzino l'attività, il funzionamento e il metabolismo dell'idrogeno nella biosfera profonda.</p>
+      </div>
+    </section>
+
+    <section id="response" class="response-section" aria-labelledby="response-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">Risposta rapida</p><h2 id="response-title">Osservare l'evento.<br>Seguire il cambiamento.</h2></div><p class="response-intro">I terremoti non si possono programmare. Studiare i loro effetti sugli ecosistemi microbici del sottosuolo richiede un'infrastruttura dedicata, capace di identificare eventi di interesse scientifico, mobilitare i ricercatori e avviare osservazioni sul campo nel giro di poche ore.</p></div>
+      </div>
+      <figure class="response-fieldwork">
+        <img src="../assets/pulse-fieldwork.png" width="2172" height="724" alt="Team sul campo con attrezzature di campionamento accanto a due veicoli con la livrea proposta per PULSE, in un paesaggio aperto e arido." loading="lazy">
+        <figcaption class="shell">Attività di ricerca sul campo. La livrea proposta per i veicoli PULSE è mostrata a scopo illustrativo.</figcaption>
+      </figure>
+      <div class="shell">
+        <ol class="response-sequence">
+          <li><h3>Ascoltare e caratterizzare</h3><p>La nostra infrastruttura di monitoraggio dedicata, AquaPulse, acquisisce continuamente dati sismici dall'Istituto Nazionale di Geofisica e Vulcanologia (INGV). I terremoti che soddisfano i nostri criteri scientifici di selezione generano una notifica automatica al team di risposta.</p><p>La sorgente sismica, il contesto geologico e la distribuzione delle sorgenti e delle emissioni di fluidi vengono valutati per individuare i siti di campionamento e progettare la campagna sul campo.</p></li>
+          <li><h3>Mobilitarsi e campionare</h3><p>Il nostro obiettivo è raggiungere l'area interessata e avviare il campionamento entro 12 ore da un terremoto selezionato. Veicoli dedicati alle attività sul campo, strumentazione analitica portatile e protocolli di campionamento standardizzati consentiranno al team di lavorare in diversi ambienti geologici.</p></li>
+          <li><h3>Ritornare e monitorare</h3><p>Alla prima missione seguono campagne di campionamento ripetute nelle settimane e nei mesi successivi. Il monitoraggio sismico e le osservazioni geochimiche e microbiologiche coordinate permettono di studiare l'evoluzione della perturbazione e la risposta degli ecosistemi microbici del sottosuolo.</p></li>
+        </ol>
+        <p class="response-domains-intro">Le indagini sul campo integrano:</p>
+        <ul class="response-domains">
+          <li><strong>Geochimica dei fluidi:</strong> parametri fisico-chimici, specie disciolte e composizione elementare.</li>
+          <li><strong>Geochimica dei gas:</strong> composizione dei gas disciolti e liberi, con particolare attenzione all'idrogeno.</li>
+          <li><strong>Geochimica isotopica:</strong> isotopi stabili e isotopi dei gas nobili per vincolare la provenienza dei fluidi, la generazione dei gas e il contributo di volatili profondi.</li>
+          <li><strong>Microbiologia:</strong> composizione delle comunità microbiche, potenziale metabolico e attività, con particolare attenzione al metabolismo dell'idrogeno.</li>
+          <li><strong>Sismologia passiva:</strong> installazione di reti sismiche temporanee per caratterizzare le repliche e studiare la possibile migrazione dei fluidi.</li>
+        </ul>
+        <p class="response-boundary"><em>PULSE è un'iniziativa di ricerca scientifica, non un servizio di soccorso o di protezione civile. Le attività sul campo sono svolte nel rispetto delle condizioni di sicurezza e delle restrizioni di accesso.</em></p>
+      </div>
+    </section>
+
+    <section id="campaigns" class="compact-section shell" aria-labelledby="campaigns-title">
+      <div><p class="eyebrow">Campagne</p><h2 id="campaigns-title">Seguire la perturbazione.</h2></div>
+      <div><p>Ogni campagna PULSE prende avvio da un evento sismico e segue nel tempo l'evoluzione dell'ambiente sotterraneo e delle sue comunità microbiche.</p><p>Dalla prima missione di risposta rapida ai campionamenti e al monitoraggio successivi, documentiamo le nostre indagini sul campo, le osservazioni scientifiche e i risultati emergenti. Le schede delle campagne saranno aggiornate progressivamente con l'avanzare delle attività sul campo e la disponibilità dei risultati analitici.</p><p class="muted"><em>Non è ancora stata attivata alcuna campagna PULSE. Le schede delle campagne saranno disponibili qui dopo la nostra prima missione scientifica.</em></p></div>
+    </section>
+    <section id="team" class="compact-section shell" aria-labelledby="team-title">
+      <div><p class="eyebrow">Team e partner</p><h2 id="team-title">Una ricerca condivisa.</h2></div>
+      <div><p>PULSE è l'Earthquake Fast Response Team del progetto ERC AQUA e riunisce competenze di microbiologia del sottosuolo, geochimica e sismologia.</p><p><a href="https://www.projectaqua.eu/">Scopri il team AQUA.</a></p></div>
+    </section>
+    <section id="open-science" class="open-section" aria-labelledby="open-title">
+      <div class="shell compact-section">
+        <div><p class="eyebrow">Scienza aperta</p><h2 id="open-title">Curiosità, alla luce del sole.</h2></div>
+        <div><p>PULSE promuove una ricerca aperta e riproducibile. I risultati scientifici, i dati e gli sviluppi metodologici saranno resi pubblicamente disponibili nel corso del progetto.</p>
+          <p>AquaPulse, l'infrastruttura software sviluppata per supportare il monitoraggio sismico e la risposta scientifica, è sviluppata in modo aperto ed è disponibile su GitHub.</p>
+          <div class="text-links"><a href="https://www.projectaqua.eu/">Progetto ERC AQUA</a><a href="https://github.com/giovannellilab/AquaPulse">Codice sorgente AquaPulse</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <img src="../assets/pulse.svg" width="195" height="42" alt="PULSE — Earthquake Fast Response Team" loading="lazy">
+    <p>Ricerca all'intersezione tra<br>attività sismica, idrogeno e vita.</p>
+    <a class="aqua-reference" href="https://www.projectaqua.eu/"><img src="../assets/AQUA_logo.svg" width="132" height="44" alt="AQUA — Progetto di ricerca ERC" loading="lazy"></a>
+    <div class="funding-identity" aria-label="Riconoscimento del finanziamento dell&#x27;Unione europea e del CER">
+      <img src="../assets/erc-eu-horizon-europe.png" width="180" height="63" alt="Finanziato dall&#x27;Unione europea. Consiglio europeo della ricerca — Istituito dalla Commissione europea." loading="lazy">
+      <p>Finanziato dall'Unione europea nell'ambito del programma Horizon Europe (European Research Council Consolidator Grant, AQUA, Grant Agreement n. 101229475). Le opinioni espresse appartengono tuttavia esclusivamente agli autori e non riflettono necessariamente le opinioni dell'Unione europea o dell'Agenzia esecutiva del Consiglio europeo della ricerca (ERCEA). Né l'Unione europea né l'autorità concedente possono esserne ritenute responsabili.</p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Torna all&#x27;inizio">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m6 11 6-6 6 6M12 5v14"/>
+    </svg>
+  </a>
+</body>
+</html>
